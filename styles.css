@@ -1,0 +1,121 @@
+/* RESET + GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* FIX: vertically centers items */
+  padding: 15px 20px;
+  background: #111827;
+  flex-wrap: wrap; /* FIX: prevents breaking on small screens */
+}
+
+nav a {
+  color: white;
+  margin: 5px 10px;
+  text-decoration: none;
+  transition: 0.3s; /* IMPROVEMENT */
+}
+
+nav a:hover {
+  color: #38bdf8; /* IMPROVEMENT: hover effect */
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* BUTTON */
+.btn {
+  padding: 10px 20px;
+  background: #38bdf8;
+  color: black;
+  display: inline-block;
+  margin-top: 10px;
+  border-radius: 5px; /* IMPROVEMENT */
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px); /* IMPROVEMENT */
+}
+
+/* CENTER TEXT */
+.center {
+  text-align: center;
+}
+
+/* NEWSLETTER */
+.newsletter {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px; /* IMPROVEMENT */
+  border: none;
+  outline: none;
+}
+
+/* CART */
+.cart {
+  padding: 20px;
+  background: #111827;
+  margin: 20px;
+  border-radius: 10px; /* IMPROVEMENT */
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+  .hero {
+    padding: 50px 15px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

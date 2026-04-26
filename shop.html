@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shop</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="shop.html">Shop</a>
+</nav>
+
+<h1 class="center">Shop Programs</h1>
+
+<section class="grid">
+
+  <div class="card">
+    <h3>Beginner Plan</h3>
+    <button onclick="addToCart('Beginner Plan')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <h3>Fat Loss Program</h3>
+    <button onclick="addToCart('Fat Loss Program')">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <h3>Muscle Builder</h3>
+    <button onclick="addToCart('Muscle Builder')">Add to Cart</button>
+  </div>
+
+</section>
+
+<div class="cart">
+  <h3>Cart</h3>
+  <ul id="cartList"></ul>
+  <button onclick="checkout()">Checkout (Stripe Ready)</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
