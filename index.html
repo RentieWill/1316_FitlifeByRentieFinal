@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fit Life by Rentie</title>
+
+<style>
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f172a;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* ✅ RESPONSIVE IMAGES (ADDED FIX) */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================
+   NAV
+========================= */
+header {
+  background: #111827;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 15px 20px;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #38bdf8;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =========================
+   HERO (RESPONSIVE FIX)
+========================= */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #0f172a, #1e293b);
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+  color: #cbd5e1;
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: none;
+  background: #38bdf8;
+  color: black;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* =========================
+   SHOP
+========================= */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.product button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #22c55e;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* =========================
+   TESTIMONIAL
+========================= */
+.testimonial {
+  background: #1e293b;
+  padding: 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-style: italic;
+}
+
+/* =========================
+   CTA
+========================= */
+.cta {
+  text-align: center;
+  background: #111827;
+  border-radius: 10px;
+  padding: 40px 20px;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+.newsletter {
+  text-align: center;
+  background: #111827;
+  padding: 40px 20px;
+  border-radius: 10px;
+}
+
+.newsletter input {
+  padding: 10px;
+  width: 260px;
+  max-width: 90%;
+  border-radius: 5px;
+  border: none;
+  margin-top: 10px;
+}
+
+.newsletter button {
+  padding: 10px 14px;
+  border: none;
+  background: #38bdf8;
+  margin-left: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0b1220;
+  color: #94a3b8;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    background: #111827;
+    width: 200px;
+    padding: 15px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .newsletter {
+    text-align: center;
+  }
+
+  .newsletter button {
+    margin-top: 10px;
+    margin-left: 0;
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">Fit Life by Rentie</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#shop" onclick="closeMenu()">Shop</a>
+      <a href="#newsletter" onclick="closeMenu()">Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <h1>Build Your Best Fit Life</h1>
+  <p>Train smarter, eat better, and unlock your peak performance.</p>
+  <button class="btn">Get Started</button>
+</section>
+
+<!-- FIXED IMAGE (BROKEN TAG FIXED) -->
+<section>
+  <img src="images/Face.jpeg" alt="Natasha">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <div class="card">
+    We help individuals transform their bodies and mindset through structured fitness programs and coaching.
+  </div>
+
+  <div class="cards" style="margin-top:20px;">
+    <div class="card">💪 Strength Training</div>
+    <div class="card">🧠 Mental Discipline</div>
+    <div class="card">🌱 Health & Recovery</div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <h2>Shop Programs</h2>
+
+  <div class="shop-grid">
+    <div class="product">
+      <h3>Beginner Plan</h3>
+      <button onclick="addToCart('Beginner Plan')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Fat Loss Program</h3>
+      <button onclick="addToCart('Fat Loss Program')">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Muscle Builder</h3>
+      <button onclick="addToCart('Muscle Builder')">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- FIXED LOGO IMAGE -->
+<section>
+  <img src="images/ftbyre.jpeg" alt="FitLife Logo">
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <h2>What People Say</h2>
+  <div class="testimonial">"This brand changed my life — mentally and physically."</div>
+  <div class="testimonial">"The discipline mindset here is unmatched."</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter">
+    <h2>Join Our Newsletter</h2>
+    <input type="email" id="email" placeholder="Enter email"/>
+    <button onclick="subscribe()">Subscribe</button>
+    <p id="message"></p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Level Up?</h2>
+  <p>Join the movement today.</p>
+  <a class="btn" href="#">Join Now</a>
+</section>
+
+<footer>
+  © 2026 Fit Life by Rentie
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+function subscribe() {
+  const email = document.getElementById("email").value;
+  const msg = document.getElementById("message");
+
+  if (email.includes("@")) {
+    msg.textContent = "Thanks for subscribing!";
+    msg.style.color = "lightgreen";
+  } else {
+    msg.textContent = "Enter a valid email.";
+    msg.style.color = "red";
+  }
+}
+
+function addToCart(item) {
+  alert(item + " added to cart!");
+}
+</script>
+
+</body>
+</html>
